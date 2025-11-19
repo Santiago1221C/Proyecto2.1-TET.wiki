@@ -13,6 +13,26 @@ La aplicación permite que los usuarios realicen las siguientes acciones:
 
 El objetivo principal del proyecto era construir una arquitectura modular, escalable y de alta disponibilidad, desplegada en un cluster de Kubernetes sobre AWS EKS (Elastic Kubernetes Service).
 
+## Componentes del proyecto
+
+* **Servicio de Catálogo:** Administra libros, autores, géneros y metadatos. Proporciona capacidades de búsqueda y filtrado para los usuarios.
+
+* **Servicio de Carrito:** Gestiona el carrito de compras de cada usuario, permitiendo agregar, actualizar y eliminar artículos antes del pago.
+
+* **Servicio de Pedidos:** Procesa los pedidos de los clientes, rastrea su estado (creado, pagado, enviado, entregado) y coordina el cumplimiento.
+
+* **Servicio de Pagos:** Se integra con pasarelas de pago para procesar transacciones de forma segura y gestionar confirmaciones o fallos.
+
+* **Servicio de Usuarios:** Administra cuentas de clientes, autenticación, perfiles y control de acceso.
+
+* **Servicio de Reseñas:** Almacena y recupera reseñas y calificaciones de los usuarios para mejorar la experiencia y el compromiso.
+
+* **Frontend:** Muestra cada uno de los microservicios funcionales e integrados.
+
+* **Gateway:** Intermediario de la comunicación entre el frontend y los microservicios de norte a sur, con una comunicación REST.
+
+Los microservicios fueron hechos con Java y Springboot, y con Python y Flask y FastAPI.
+
 ## Componentes del Cluster de Kubernetes (EKS)
 
 El sistema se encuentra desplegado sobre un cluster de Kubernetes (EKS) que integra los siguientes componentes principales:
